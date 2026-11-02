@@ -102,7 +102,7 @@ public class TitleScreen extends ScreenAdapter {
         // ENTER funciona como atajo para Nueva partida.
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)
             || isInside(mouse, panelX + 65, panelY + 280, 400, 65)) {
-            game.setScreen(new CharacterCreationScreen(game));
+            game.setScreen(new PantallaCreacionPersonaje(game));
         }
 
         if (isInside(mouse, panelX + 65, panelY + 185, 400, 65)) {
