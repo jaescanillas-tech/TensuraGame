@@ -1,8 +1,8 @@
 package dev.game;
 
 import dev.game.gui.Pantalla;
-import dev.game.gui.PantallaCreacionPersonaje;
 import dev.game.gui.Recursos;
+import dev.game.gui.TitleScreen;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -40,8 +40,8 @@ public class Main extends Application {
             (observable, antes, ahora) -> teclasPresionadas.clear());
 
         // Esta es la primera pantalla que se muestra al abrir el juego.
-        // Para cambiar la pantalla inicial, reemplaza PantallaCreacionPersonaje por otra clase.
-        setScreen(new PantallaCreacionPersonaje(this));
+        // Para cambiar la pantalla inicial, reemplaza TitleScreen por otra clase.
+        setScreen(new TitleScreen(this));
 
         ventana.setTitle("TensuraGame");
         ventana.getIcons().add(Recursos.imagen("logo.png"));

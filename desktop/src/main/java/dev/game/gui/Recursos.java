@@ -14,6 +14,7 @@ public final class Recursos {
 
     // Para cambiar el fondo, modifica solamente el nombre del archivo.
     public static final String FONDO = "imagenes/fondo/FondoTensuraGame.jpg";
+    public static final String SLIME = "imagenes/fondo/prueba/Slime.png";
 
     private Recursos() {
     }

@@ -31,8 +31,6 @@ public class PantallaMapa implements Pantalla {
     private static final int COLS = 14;
     private static final int FILAS = 14;
 
-    private static final String IMAGEN_SLIME = "imagenes/slime.png";
-
     private static final Color COLOR_FONDO = Color.color(0.04, 0.06, 0.09);
     private static final Color COLOR_HOVER = Color.color(0.95, 0.85, 0.25);
     private static final Color COLOR_RANGO_PM = Color.color(0.25, 0.70, 0.35);
@@ -85,7 +83,8 @@ public class PantallaMapa implements Pantalla {
     };
 
     public PantallaMapa(Jugador jugador) {
-        imagenSlime = Recursos.existe(IMAGEN_SLIME) ? Recursos.imagen(IMAGEN_SLIME) : null;
+        // Se carga al triple del tamaño para que se vea nítida al agrandar la ventana.
+        imagenSlime = Recursos.existe(Recursos.SLIME) ? Recursos.imagen(Recursos.SLIME, 216, 216) : null;
 
         // Centrar la cámara de partida exactamente en el Slime
         camaraX = mundoX(jugadorCol, jugadorFila);
@@ -238,8 +237,9 @@ public class PantallaMapa implements Pantalla {
         double c = (x / (TILE_WIDTH / 2) + y / (TILE_HEIGHT / 2)) / 2;
         double f = (y / (TILE_HEIGHT / 2) - x / (TILE_WIDTH / 2)) / 2;
 
-        int col = (int) Math.floor(c);
-        int fila = (int) Math.floor(f);
+        // El centro de cada casilla cae en un número entero: la casilla es el entero más cercano.
+        int col = (int) Math.round(c);
+        int fila = (int) Math.round(f);
         if (estaEnMapa(col, fila)) {
             hoverCol = col;
             hoverFila = fila;

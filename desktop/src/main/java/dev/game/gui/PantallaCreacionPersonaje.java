@@ -21,7 +21,6 @@ import javafx.scene.shape.Rectangle;
 
 public class PantallaCreacionPersonaje implements Pantalla {
 
-    private static final String IMAGEN_SLIME = "imagenes/fondo/prueba/Slime.png";
     private static final String NOMBRE_POR_DEFECTO = "Rimuru";
     private static final int LARGO_MAXIMO_NOMBRE = 14;
     private static final double ANCHO_FORMULARIO = 400;
@@ -58,9 +57,9 @@ public class PantallaCreacionPersonaje implements Pantalla {
         Circle pedestal = new Circle(240, 370, 120, Color.color(0.1, 0.4, 0.7));
 
         Node retrato;
-        if (Recursos.existe(IMAGEN_SLIME)) {
+        if (Recursos.existe(Recursos.SLIME)) {
             // Se carga al doble del tamano para que se vea nitida al agrandar la ventana.
-            ImageView imagen = new ImageView(Recursos.imagen(IMAGEN_SLIME, 480, 480));
+            ImageView imagen = new ImageView(Recursos.imagen(Recursos.SLIME, 480, 480));
             imagen.setFitWidth(240);
             imagen.setFitHeight(240);
             retrato = imagen;
