@@ -41,6 +41,10 @@ jobs:
             21
             25
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Guarda las descargas en todas las ramas, no solo en master. Asi se evita que
+          # Maven Central rechace el trabajo por exceso de peticiones (error 429).
+          cache-read-only: false
 
       - name: Instalar pantalla virtual
         if: runner.os == 'Linux'
@@ -86,6 +90,10 @@ jobs:
             21
             25
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Guarda las descargas en todas las ramas, no solo en master. Asi se evita que
+          # Maven Central rechace el trabajo por exceso de peticiones (error 429).
+          cache-read-only: false
 
       - name: Crear ejecutable
         run: ./gradlew desktop:jpackage
