@@ -12,6 +12,7 @@ Rescatado del código, sus comentarios y el historial de Git al 24 de diciembre 
 - Pantallas de título, opciones (solo visual), creación de personaje y mapa.
 - Mapa isométrico con puntos de movimiento, cámara y control por teclado y mouse.
 - Migración de libGDX a JavaFX, con Java 25 y Gradle 9.9.
+- Arte original en reemplazo de las imágenes de la serie.
 - Pruebas unitarias y funcionales, CI/CD y documentación.
 
 ## Combate
@@ -58,7 +59,7 @@ Rescatado del código, sus comentarios y el historial de Git al 24 de diciembre 
 | TG-23 | Opciones reales: volumen, pantalla completa y controles | Media | `OptionsScreen`: "pendiente" |
 | TG-24 | Volver al título o pausar desde el mapa | Media | Análisis |
 | TG-25 | Integrar `WorldScreen` al flujo o eliminarla | Media | Nada lleva a ella |
-| TG-26 | Animar al slime | Baja | `SlimeSprite.jpg` sin uso; el código anterior avisa que falta un PNG transparente |
+| TG-26 | Animar al slime | Baja | `SlimeSprite.png` ya está lista, con 6 cuadros; falta usarla |
 | TG-27 | Sonido y música | Baja | Opción de volumen |
 
 ## Errores y deuda técnica
@@ -73,7 +74,7 @@ Rescatado del código, sus comentarios y el historial de Git al 24 de diciembre 
 
 | ID | Tarea | Prioridad | Origen |
 | --- | --- | --- | --- |
-| TG-31 | Reemplazar las imágenes tomadas del anime por arte propio o con licencia antes de publicar | Alta | `FondoTensuraGame.jpg`; revisar también las del slime |
+| TG-31 | Decidir qué hacer con los nombres de la serie (título, "Rimuru") antes de publicar una versión. Las imágenes ya se reemplazaron | Alta | [Arte e imágenes](arte.md) |
 | TG-32 | Elegir una licencia para el código, de acuerdo con el autor original | Media | No hay archivo LICENSE |
 | TG-33 | Unificar la versión: el título dice "Alpha 1.2" y `gradle.properties` dice 1.0.0 | Media | `TitleScreen` |
 | TG-34 | Guardar y cargar partida | Media | Análisis |

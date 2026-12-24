@@ -48,4 +48,4 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Antes de la primera versión pública, resuelve los pendientes de licencia e imágenes ([TG-31 y TG-32](backlog.md#proyecto)).
+Antes de la primera versión pública, resuelve los pendientes de nombres y licencia ([TG-31 y TG-32](backlog.md#proyecto)).

@@ -41,7 +41,7 @@ Va primero porque es la promesa central del juego y casi todo lo demás depende 
 
 **Meta:** una Release que cualquiera pueda descargar.
 
-- Imágenes, licencia y versión: TG-31, TG-32 y TG-33.
+- Nombres, licencia y versión: TG-31, TG-32 y TG-33.
 - Opciones: TG-23.
 
 TG-31 y TG-32 conviene conversarlos antes, porque el repositorio ya es público.

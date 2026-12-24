@@ -22,7 +22,12 @@ Si aparece un error de `JAVA_HOME`, revisa la [guía de desarrollo](docs/desarro
 - [Modelo del juego](docs/modelo.md): personajes, razas, habilidades e ítems.
 - [Pantallas y controles](docs/pantallas.md)
 - [Pruebas y CI/CD](docs/pruebas-y-ci.md)
+- [Arte e imágenes](docs/arte.md): origen, reglas y prompts
 - [Backlog](docs/backlog.md) y [roadmap](docs/roadmap.md)
+
+## Aviso
+
+Es un fangame sin fines comerciales, hecho para aprender. No está afiliado ni respaldado por los autores o titulares de la obra que lo inspira. Las imágenes son originales; antes de agregar otras, lee [Arte e imágenes](docs/arte.md).
 
 ## Contribuidores
 
