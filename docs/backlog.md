@@ -74,7 +74,7 @@ Rescatado del código, sus comentarios y el historial de Git al 24 de diciembre 
 
 | ID | Tarea | Prioridad | Origen |
 | --- | --- | --- | --- |
-| TG-31 | Decidir qué hacer con los nombres de la serie (título, "Rimuru") antes de publicar una versión. Las imágenes ya se reemplazaron | Alta | [Arte e imágenes](arte.md) |
-| TG-32 | Elegir una licencia para el código, de acuerdo con el autor original | Media | No hay archivo LICENSE |
+| TG-31 | Decidir qué hacer con los nombres de la serie (título, "Rimuru") antes de publicar una versión. Las imágenes ya se reemplazaron | Alta | [Decisión 3](decisiones-pendientes.md#3-nombres-tomados-de-la-serie) |
+| TG-32 | Elegir las licencias del código y de las imágenes; decide el autor | Media | [Decisiones 1 y 2](decisiones-pendientes.md) |
 | TG-33 | Unificar la versión: el título dice "Alpha 1.2" y `gradle.properties` dice 1.0.0 | Media | `TitleScreen` |
 | TG-34 | Guardar y cargar partida | Media | Análisis |
