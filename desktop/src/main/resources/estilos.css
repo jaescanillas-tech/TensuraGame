@@ -1,0 +1,96 @@
+/* Colores y letras compartidos por todas las pantallas. */
+.pantalla {
+    -fx-background-color: rgb(10, 15, 31);
+    -fx-font-family: "Arial";
+    -fx-font-size: 15px;
+    /* Color de los Label que no definen uno propio con setTextFill. */
+    -fx-text-background-color: white;
+}
+
+/* Botones: Modena agrega bordes y degradados que aqui no se usan. */
+.pantalla .button {
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+/* --- Pantalla de titulo --- */
+.panel-titulo {
+    -fx-background-color: rgba(10, 18, 38, 0.90);
+    -fx-padding: 55px 65px 0px 65px;
+}
+
+.pantalla .titulo-juego {
+    -fx-font-size: 36px;
+}
+
+.boton-titulo {
+    -fx-background-color: rgb(31, 71, 107);
+    -fx-font-size: 20px;
+}
+
+.boton-titulo:hover {
+    -fx-background-color: rgb(43, 94, 140);
+}
+
+/* --- Opciones --- */
+.panel-opciones {
+    -fx-background-color: rgba(10, 18, 38, 0.94);
+    -fx-padding: 70px 0px 0px 0px;
+    -fx-alignment: top-center;
+    -fx-font-size: 18px;
+}
+
+.pantalla .titulo-opciones {
+    -fx-font-size: 30px;
+}
+
+/* --- Mundo general --- */
+.panel-mundo {
+    -fx-background-color: rgba(10, 18, 38, 0.92);
+    -fx-padding: 25px;
+}
+
+.pantalla .titulo-mundo {
+    -fx-font-size: 22px;
+}
+
+/* --- Creacion de personaje --- */
+.pantalla-creacion {
+    -fx-background-color: rgb(10, 15, 26);
+    -fx-font-size: 21px;
+}
+
+.marco {
+    -fx-background-color: rgb(20, 31, 51);
+    -fx-border-color: rgb(77, 128, 204);
+}
+
+.formulario {
+    -fx-padding: 40px;
+}
+
+.formulario .text-field {
+    -fx-background-color: rgb(13, 20, 36);
+    -fx-background-radius: 0;
+    -fx-border-color: rgb(77, 128, 204);
+    -fx-text-fill: white;
+    -fx-highlight-fill: rgb(51, 153, 230);
+    -fx-padding: 0px 15px;
+}
+
+.boton-confirmar {
+    -fx-background-color: rgb(31, 89, 166);
+    -fx-border-color: rgb(77, 128, 204);
+}
+
+.boton-confirmar:hover {
+    -fx-background-color: rgb(51, 153, 230);
+}
+
+/* --- Mapa --- */
+.pantalla-mapa {
+    -fx-background-color: rgb(10, 15, 23);
+    -fx-font-size: 18px;
+}

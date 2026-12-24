@@ -4,6 +4,7 @@ gradle-app.setting
 /build/
 /android/build/
 /core/build/
+/desktop/build/
 /lwjgl2/build/
 /lwjgl3/build/
 /html/build/
@@ -68,6 +69,7 @@ www-test/
 .metadata/
 /android/bin/
 /core/bin/
+/desktop/bin/
 /lwjgl2/bin/
 /lwjgl3/bin/
 /html/bin/
