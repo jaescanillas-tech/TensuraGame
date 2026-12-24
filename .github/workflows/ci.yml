@@ -1,0 +1,124 @@
+name: CI
+
+# Pruebas en cada push y en los PR que llegan desde otros forks.
+# Al subir una etiqueta v* (por ejemplo v1.0.0) ademas se publica una Release.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pruebas:
+    name: Pruebas (${{ matrix.os }})
+    # Los PR de una rama de este mismo repositorio ya se probaron con el push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # 21 inicia Gradle (gradle-daemon-jvm.properties) y 25 compila el juego.
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Instalar pantalla virtual
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-bin
+
+      - name: Compilar
+        run: ./gradlew assemble testClasses
+
+      - name: Pruebas unitarias
+        run: ./gradlew core:test
+
+      - name: Pruebas funcionales
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} ./gradlew desktop:test
+
+      - name: Guardar reportes si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-${{ matrix.os }}
+          path: '*/build/reports/tests/'
+
+  ejecutable:
+    name: Ejecutable (${{ matrix.sistema }})
+    needs: pruebas
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            sistema: linux
+          - os: windows-latest
+            sistema: windows
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Crear ejecutable
+        run: ./gradlew desktop:jpackage
+
+      # Se comprime aqui para conservar los permisos de ejecucion en Linux.
+      - name: Comprimir (Linux)
+        if: runner.os == 'Linux'
+        run: tar -czf tensuragame-linux.tar.gz -C desktop/build/jpackage TensuraGame
+      - name: Comprimir (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive desktop/build/jpackage/TensuraGame tensuragame-windows.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tensuragame-${{ matrix.sistema }}
+          path: tensuragame-${{ matrix.sistema }}.*
+          if-no-files-found: error
+          retention-days: 14
+
+  publicar:
+    name: Publicar Release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: ejecutable
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: descargas
+          merge-multiple: true
+      - name: Crear Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" descargas/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
