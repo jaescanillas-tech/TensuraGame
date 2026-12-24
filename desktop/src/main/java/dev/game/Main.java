@@ -36,8 +36,11 @@ public class Main extends Application {
 
         // Si la ventana pierde el foco no llega el KEY_RELEASED de las teclas
         // que seguian presionadas, asi que se olvidan todas.
-        ventana.focusedProperty().addListener(
-            (observable, antes, ahora) -> teclasPresionadas.clear());
+        ventana.focusedProperty().addListener((observable, antes, tieneFoco) -> {
+            if (!tieneFoco) {
+                teclasPresionadas.clear();
+            }
+        });
 
         // Esta es la primera pantalla que se muestra al abrir el juego.
         // Para cambiar la pantalla inicial, reemplaza TitleScreen por otra clase.

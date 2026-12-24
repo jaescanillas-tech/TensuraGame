@@ -30,6 +30,12 @@ application {
   applicationDefaultJvmArgs = ['--enable-native-access=javafx.graphics']
 }
 
+// Pruebas funcionales: abren el juego de verdad, por eso necesitan una pantalla.
+// En un Linux sin pantalla: xvfb-run ./gradlew desktop:test
+test {
+  jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
 // Crea en desktop/build/jpackage una carpeta con el ejecutable del juego y su propio
 // Java, para el sistema donde se ejecuta la tarea. Quien juega no necesita instalar nada.
 tasks.register('jpackage', Exec) {

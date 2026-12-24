@@ -7,6 +7,12 @@ subprojects {
     mavenCentral()
   }
 
+  dependencies {
+    testImplementation platform("org.junit:junit-bom:$junitVersion")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  }
+
   java {
     toolchain {
       languageVersion = JavaLanguageVersion.of(javaVersion as int)
@@ -15,5 +21,14 @@ subprojects {
 
   tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+  }
+
+  test {
+    useJUnitPlatform()
+    // gradle.properties usa el nivel quiet: sin esto no se veria que prueba fallo.
+    testLogging.quiet {
+      events 'failed'
+      exceptionFormat 'full'
+    }
   }
 }
