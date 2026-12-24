@@ -155,6 +155,7 @@ public class PantallaCreacionPersonaje implements Pantalla {
         // Al recibir el foco, JavaFX selecciona todo el texto y lo primero que se escriba
         // lo borraria. Con los controles ya preparados, end() deja el cursor al final.
         raiz.applyCss();
+        raiz.layout();
         campoNombre.requestFocus();
         campoNombre.end();
     }
