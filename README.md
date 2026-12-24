@@ -1,34 +1,28 @@
 # TensuraGame
 
-RPG de exploración y combate táctico hecho en Java con [JavaFX](https://openjfx.io/). Proyecto de práctica de POO.
+[![CI](https://github.com/rampmaster/TensuraGame/actions/workflows/ci.yml/badge.svg)](https://github.com/rampmaster/TensuraGame/actions/workflows/ci.yml)
 
-## Requisitos
+RPG de exploración y combate táctico hecho en Java con [JavaFX](https://openjfx.io/). Proyecto de práctica de POO, en etapa alfa: se puede crear un personaje y recorrer un mapa por turnos; el combate todavía no existe.
 
-- Un JDK 17 o superior para iniciar Gradle.
-- El juego se compila con JDK 25. Si no está instalado, Gradle lo descarga la primera vez.
+## Inicio rápido
 
-## Uso
+Necesitas un JDK 17 o superior para iniciar Gradle. El JDK 25 que usa el juego se descarga solo.
 
-En Windows usa `gradlew.bat`; en Linux y macOS, `./gradlew`.
-
-| Comando | Qué hace |
+| Sistema | Comando |
 | --- | --- |
-| `gradlew desktop:run` | Inicia el juego |
-| `gradlew build` | Compila todo |
-| `gradlew desktop:distZip` | Crea un zip para este sistema en `desktop/build/distributions` (requiere JDK 25 para jugar) |
-| `gradlew desktop:jpackage` | Crea un ejecutable con Java incluido en `desktop/build/jpackage` |
-| `gradlew clean` | Borra lo compilado |
+| Windows (PowerShell) | `.\gradlew.bat desktop:run` |
+| Linux y macOS | `./gradlew desktop:run` |
 
-## Estructura
+Si aparece un error de `JAVA_HOME`, revisa la [guía de desarrollo](docs/desarrollo.md#problemas-frecuentes).
 
-- `core`: modelo y reglas del juego (personajes, razas, habilidades, ítems). No depende de JavaFX.
-- `desktop`: ventana y pantallas en JavaFX.
-  - `dev.game.Main`: inicia la aplicación y cambia de pantalla con `setScreen`.
-  - `dev.game.gui`: una clase por pantalla; todas implementan `Pantalla`.
-  - `src/main/resources/estilos.css`: colores y tamaños de letra.
-- `assets`: imágenes del juego. Se cargan con `Recursos`, usando rutas relativas a esta carpeta.
+## Documentación
 
-Las versiones de Java y JavaFX se cambian en `gradle.properties`.
+- [Guía de desarrollo](docs/desarrollo.md): instalar, ejecutar, empaquetar y contribuir.
+- [Arquitectura](docs/arquitectura.md): módulos, pantallas y cómo agregar una nueva.
+- [Modelo del juego](docs/modelo.md): personajes, razas, habilidades e ítems.
+- [Pantallas y controles](docs/pantallas.md)
+- [Pruebas y CI/CD](docs/pruebas-y-ci.md)
+- [Backlog](docs/backlog.md) y [roadmap](docs/roadmap.md)
 
 ## Contribuidores
 
