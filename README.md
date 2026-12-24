@@ -1,33 +1,35 @@
 # TensuraGame
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+RPG de exploración y combate táctico hecho en Java con [JavaFX](https://openjfx.io/). Proyecto de práctica de POO.
 
-This project was generated with a template including simple application launchers and a main class extending `Game` that sets the first screen.
+## Requisitos
 
-## Platforms
+- Un JDK 17 o superior para iniciar Gradle.
+- El juego se compila con JDK 25. Si no está instalado, Gradle lo descarga la primera vez.
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## Uso
 
-## Gradle
+En Windows usa `gradlew.bat`; en Linux y macOS, `./gradlew`.
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+| Comando | Qué hace |
+| --- | --- |
+| `gradlew desktop:run` | Inicia el juego |
+| `gradlew build` | Compila todo |
+| `gradlew desktop:distZip` | Crea un zip para este sistema en `desktop/build/distributions` (requiere JDK 25 para jugar) |
+| `gradlew desktop:jpackage` | Crea un ejecutable con Java incluido en `desktop/build/jpackage` |
+| `gradlew clean` | Borra lo compilado |
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## Estructura
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+- `core`: modelo y reglas del juego (personajes, razas, habilidades, ítems). No depende de JavaFX.
+- `desktop`: ventana y pantallas en JavaFX.
+  - `dev.game.Main`: inicia la aplicación y cambia de pantalla con `setScreen`.
+  - `dev.game.gui`: una clase por pantalla; todas implementan `Pantalla`.
+  - `src/main/resources/estilos.css`: colores y tamaños de letra.
+- `assets`: imágenes del juego. Se cargan con `Recursos`, usando rutas relativas a esta carpeta.
+
+Las versiones de Java y JavaFX se cambian en `gradle.properties`.
+
+## Contribuidores
+
+Ver [CONTRIBUTORS.md](CONTRIBUTORS.md).
