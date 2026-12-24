@@ -1,33 +1,39 @@
 # TensuraGame
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-This project was generated with a template including simple application launchers and a main class extending `Game` that sets the first screen.
+RPG de exploración y combate táctico hecho en Java con [JavaFX](https://openjfx.io/). Proyecto de práctica de POO, en etapa alfa: se puede crear un personaje y recorrer un mapa por turnos; el combate todavía no existe.
 
-## Platforms
+## Inicio rápido
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+Necesitas un JDK 17 o superior para iniciar Gradle. El JDK 25 que usa el juego se descarga solo.
 
-## Gradle
+| Sistema | Comando |
+| --- | --- |
+| Windows (PowerShell) | `.\gradlew.bat desktop:run` |
+| Linux y macOS | `./gradlew desktop:run` |
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+Si aparece un error de `JAVA_HOME`, revisa la [guía de desarrollo](docs/desarrollo.md#problemas-frecuentes).
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## Documentación
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+- [Guía de desarrollo](docs/desarrollo.md): instalar, ejecutar, empaquetar y contribuir.
+- [Arquitectura](docs/arquitectura.md): módulos, pantallas y cómo agregar una nueva.
+- [Modelo del juego](docs/modelo.md): personajes, razas, habilidades e ítems.
+- [Pantallas y controles](docs/pantallas.md)
+- [Pruebas y CI/CD](docs/pruebas-y-ci.md)
+- [Decisiones pendientes](docs/decisiones-pendientes.md): licencia, nombres e historial, para revisión del autor
+- [Arte e imágenes](docs/arte.md): origen, reglas y prompts
+- [Backlog](docs/backlog.md) y [roadmap](docs/roadmap.md)
+
+## Aviso
+
+Es un fangame sin fines comerciales, hecho para aprender. No está afiliado ni respaldado por los autores o titulares de la obra que lo inspira. Las imágenes son originales; antes de agregar otras, lee [Arte e imágenes](docs/arte.md).
+
+## Licencia
+
+Aún no definida; hay una [propuesta](docs/decisiones-pendientes.md#1-licencia-del-código) para que la revise el autor.
+
+## Contribuidores
+
+Ver [CONTRIBUTORS.md](CONTRIBUTORS.md).

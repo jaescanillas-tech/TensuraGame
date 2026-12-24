@@ -1,0 +1,63 @@
+plugins {
+  id 'application'
+}
+
+// JavaFX publica un archivo distinto por sistema operativo y procesador.
+// Se detecta solo; para otro sistema: gradlew desktop:distZip -PjavafxPlatform=linux
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def esArm = System.getProperty('os.arch') in ['aarch64', 'arm64']
+def plataforma = findProperty('javafxPlatform') ?:
+  (os.contains('win') ? 'win' : os.contains('mac') ? 'mac' : 'linux') + (esArm && !os.contains('win') ? '-aarch64' : '')
+
+dependencies {
+  implementation project(':core')
+
+  ['base', 'graphics', 'controls'].each { modulo ->
+    implementation("org.openjfx:javafx-$modulo:$javafxVersion:$plataforma") {
+      transitive = false
+    }
+  }
+}
+
+// La carpeta assets de la raiz se incluye dentro del juego.
+sourceSets.main.resources.srcDir rootProject.file('assets')
+
+application {
+  applicationName = rootProject.name
+  mainModule = 'dev.game.desktop'
+  mainClass = 'dev.game.Main'
+  // JavaFX carga bibliotecas nativas; esto evita la advertencia de los JDK recientes.
+  applicationDefaultJvmArgs = ['--enable-native-access=javafx.graphics']
+}
+
+// Pruebas funcionales: abren el juego de verdad, por eso necesitan una pantalla.
+// En un Linux sin pantalla: xvfb-run ./gradlew desktop:test
+test {
+  jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+// Crea en desktop/build/jpackage una carpeta con el ejecutable del juego y su propio
+// Java, para el sistema donde se ejecuta la tarea. Quien juega no necesita instalar nada.
+tasks.register('jpackage', Exec) {
+  group = 'distribution'
+  description = 'Crea un ejecutable del juego para este sistema operativo.'
+  dependsOn 'installDist'
+
+  def libs = tasks.named('installDist').map { new File(it.destinationDir, 'lib') }
+  def destino = layout.buildDirectory.dir('jpackage').get().asFile
+  def jpackage = javaToolchains.launcherFor(java.toolchain).map {
+    it.metadata.installationPath.file('bin/jpackage' + (os.contains('win') ? '.exe' : '')).asFile.path
+  }
+  def icono = file('icons/logo.' + (os.contains('win') ? 'ico' : os.contains('mac') ? 'icns' : 'png'))
+
+  doFirst {
+    // jpackage falla si la carpeta ya existe.
+    destino.deleteDir()
+    commandLine jpackage.get(), '--type', 'app-image',
+      '--name', application.applicationName, '--app-version', projectVersion,
+      '--icon', icono, '--dest', destino,
+      '--module-path', libs.get(),
+      '--module', "${application.mainModule.get()}/${application.mainClass.get()}",
+      '--java-options', '--enable-native-access=javafx.graphics'
+  }
+}
